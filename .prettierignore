@@ -1,3 +1,6 @@
 versions
 dist
 package-lock.json
+site
+results
+INTERVIEW-TIPS.md

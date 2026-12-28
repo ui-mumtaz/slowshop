@@ -1,0 +1,32 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names          |  Raw size | Estimated transfer size
+main-VZM64X3T.js    | main           | 565.15 kB |               157.01 kB
+styles-7PQRJIJ6.css | styles         |   1.25 kB |               520 bytes
+
+                    | Initial total  | 566.41 kB |               157.53 kB
+
+Lazy chunk files    | Names          |  Raw size | Estimated transfer size
+chunk-D6HQ22gi.js   | settings       |  47.62 kB |                10.99 kB
+chunk-BLLqHGL2.js   | products       |  30.31 kB |                 8.50 kB
+chunk-DIPaH0g3.js   | guide          |  27.44 kB |                 7.68 kB
+chunk-CSOkX-NX.js   | users          |   2.95 kB |                 1.28 kB
+chunk-BFdO_6Of.js   | lab            |   2.74 kB |                 1.02 kB
+chunk-DfX82J62.js   | ui-kit         |   2.58 kB |                 1.20 kB
+chunk-D3C5losH.js   | -              |   2.24 kB |                 1.05 kB
+chunk-XsJ7I-My.js   | orders         |   2.08 kB |               966 bytes
+chunk-BPhNh1GO.js   | -              |   1.88 kB |               869 bytes
+chunk-BWqqyzNg.js   | product-detail |   1.76 kB |               860 bytes
+chunk-CoBLw7TE.js   | -              |   1.50 kB |               770 bytes
+chunk-0xFAc0jP.js   | customers      |   1.42 kB |               698 bytes
+chunk-DElMqM_i.js   | audit          | 759 bytes |               759 bytes
+chunk-DBAWZpFp.js   | sales-chart    |  65 bytes |                65 bytes
+
+Application bundle generation failed. [10.967 seconds] - 2026-12-28T16:55:55.748Z
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mbundle initial exceeded maximum budget. Budget 350.00 kB was not met by 216.41 kB with a total of 566.41 kB.[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mbundle initial exceeded maximum budget. Budget 400.00 kB was not met by 166.41 kB with a total of 566.41 kB.[0m
+
+

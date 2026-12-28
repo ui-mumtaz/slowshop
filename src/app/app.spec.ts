@@ -7,11 +7,11 @@ const text = (root: HTMLElement, selector: string) =>
   root.querySelector(selector)?.textContent?.trim();
 
 describe('App', () => {
-  it('shows ten pages in the menu', async () => {
+  it('shows eleven pages in the menu', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelectorAll('nav a:not(.logo)').length).toBe(10);
+    expect(fixture.nativeElement.querySelectorAll('nav a:not(.logo)').length).toBe(11);
   });
 });
 

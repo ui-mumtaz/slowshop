@@ -50,6 +50,7 @@ export class App {
       pages: [
         { path: '/ui-kit', title: 'UI kit' },
         { path: '/lab', title: 'Angular lab' },
+        { path: '/guide', title: 'Interview guide' },
       ],
     },
   ];

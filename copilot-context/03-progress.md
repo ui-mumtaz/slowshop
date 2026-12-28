@@ -1,6 +1,6 @@
 # Progress
 
-- [x] Slow version: ten pages, UI library, fake API
+- [x] Slow version: eleven pages, UI library, fake API
 - [x] Fix 1: lazy routes
 - [x] Fix 2: defer the chart
 - [x] Fix 3: images
@@ -9,4 +9,5 @@
 - [x] Fix 6: virtual scroll
 - [x] Fix 7: search
 - [x] Fix 8: cache
-- [ ] Budget
+- [x] Budget
+- [x] Measurements, interview guide

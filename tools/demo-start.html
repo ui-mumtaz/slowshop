@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SlowShop: one Angular app, slow and fast</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 28px;
+        padding: 24px;
+        background: #0b1326;
+        color: #e6edff;
+        font:
+          18px/1.6 'Segoe UI',
+          system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+      }
+      p {
+        margin: 0;
+        max-width: 62ch;
+        color: #b9c5e3;
+      }
+      div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      a {
+        padding: 16px 26px;
+        border-radius: 12px;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #22d3ee;
+        outline-offset: 3px;
+      }
+      .slow {
+        background: #b91c1c;
+      }
+      .fast {
+        background: #15803d;
+      }
+      .guide {
+        background: #5b3fc4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>One Angular app, slow and fast</h1>
+    <p>
+      Open both versions. Try the same things: open Products, click Refresh and Tips, and type
+      "laptop" fast.
+    </p>
+    <div>
+      <a class="slow" href="slow/">Slow version</a>
+      <a class="fast" href="fast/">Fast version</a>
+      <a class="guide" href="fast/#/guide">Interview guide</a>
+    </div>
+    <p>All data is invented. The fake API runs in your browser, and its delays are artificial.</p>
+  </body>
+</html>

@@ -1,0 +1,1266 @@
+{
+  "info": {
+    "date": "2026-12-28",
+    "chrome": "Chrome/159.0.8154.113",
+    "node": "v22.23.4",
+    "processor": "12th Gen Intel(R) Core(TM) i7-1265U",
+    "runs": 5,
+    "network": "10 Mbit/s, 40 ms delay (only for the loading test)",
+    "cpu": "normal speed of this computer",
+    "screen": "1280 x 800"
+  },
+  "results": [
+    {
+      "id": "1 Lazy routes",
+      "before": "slow",
+      "after": "fix-1-lazy-routes",
+      "build": {
+        "before": {
+          "raw": "588.81 kB",
+          "transfer": "161.33 kB"
+        },
+        "after": {
+          "raw": "583.31 kB",
+          "transfer": "158.86 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 187,
+            "runs": [
+              187,
+              187,
+              187,
+              187,
+              187
+            ]
+          },
+          "after": {
+            "value": 184,
+            "runs": [
+              184,
+              184,
+              184,
+              184,
+              184
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          },
+          "after": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 704,
+            "runs": [
+              704,
+              640,
+              772,
+              656,
+              844
+            ]
+          },
+          "after": {
+            "value": 668,
+            "runs": [
+              668,
+              668,
+              668,
+              668,
+              716
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.23,
+              0.253,
+              0.253,
+              0.253,
+              0.253
+            ]
+          },
+          "after": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.23,
+              0.253,
+              0.253,
+              0.253
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b Library without side effects",
+      "before": "fix-1-lazy-routes",
+      "after": "fix-1b-library",
+      "build": {
+        "before": {
+          "raw": "583.31 kB",
+          "transfer": "158.86 kB"
+        },
+        "after": {
+          "raw": "531.79 kB",
+          "transfer": "148.49 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 184,
+            "runs": [
+              184,
+              184,
+              184,
+              184,
+              184
+            ]
+          },
+          "after": {
+            "value": 172,
+            "runs": [
+              172,
+              172,
+              172,
+              172,
+              172
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          },
+          "after": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 684,
+            "runs": [
+              756,
+              680,
+              852,
+              652,
+              684
+            ]
+          },
+          "after": {
+            "value": 672,
+            "runs": [
+              800,
+              628,
+              656,
+              836,
+              672
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.253,
+              0.23,
+              0.253,
+              0.23
+            ]
+          },
+          "after": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.253,
+              0.253,
+              0.23,
+              0.253
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2a Smaller image files",
+      "before": "fix-1b-library",
+      "after": "fix-2a-image-files",
+      "build": {
+        "before": {
+          "raw": "531.79 kB",
+          "transfer": "148.49 kB"
+        },
+        "after": {
+          "raw": "531.80 kB",
+          "transfer": "148.53 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 172,
+            "runs": [
+              172,
+              172,
+              172,
+              172,
+              172
+            ]
+          },
+          "after": {
+            "value": 172,
+            "runs": [
+              172,
+              172,
+              172,
+              172,
+              172
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          },
+          "after": {
+            "value": 183,
+            "runs": [
+              183,
+              183,
+              183,
+              183,
+              183
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 708,
+            "runs": [
+              992,
+              708,
+              716,
+              692,
+              656
+            ]
+          },
+          "after": {
+            "value": 504,
+            "runs": [
+              540,
+              504,
+              480,
+              464,
+              568
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.253,
+              0.253,
+              0.253,
+              0.253
+            ]
+          },
+          "after": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.253,
+              0.253,
+              0.253,
+              0.253
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b NgOptimizedImage",
+      "before": "fix-2a-image-files",
+      "after": "fix-2b-optimized-image",
+      "build": {
+        "before": {
+          "raw": "531.80 kB",
+          "transfer": "148.53 kB"
+        },
+        "after": {
+          "raw": "538.23 kB",
+          "transfer": "150.30 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 172,
+            "runs": [
+              172,
+              172,
+              172,
+              172,
+              172
+            ]
+          },
+          "after": {
+            "value": 174,
+            "runs": [
+              174,
+              174,
+              174,
+              174,
+              174
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 183,
+            "runs": [
+              183,
+              183,
+              183,
+              183,
+              183
+            ]
+          },
+          "after": {
+            "value": 120,
+            "runs": [
+              120,
+              120,
+              120,
+              120,
+              120
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 552,
+            "runs": [
+              524,
+              664,
+              552,
+              592,
+              512
+            ]
+          },
+          "after": {
+            "value": 540,
+            "runs": [
+              652,
+              540,
+              500,
+              576,
+              540
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.253,
+              0.23,
+              0.23,
+              0.253,
+              0.253
+            ]
+          },
+          "after": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3 Defer the chart",
+      "before": "fix-2b-optimized-image",
+      "after": "fix-3-defer-chart",
+      "build": {
+        "before": {
+          "raw": "538.23 kB",
+          "transfer": "150.30 kB"
+        },
+        "after": {
+          "raw": "318.81 kB",
+          "transfer": "87.31 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 174,
+            "runs": [
+              174,
+              174,
+              174,
+              174,
+              174
+            ]
+          },
+          "after": {
+            "value": 99,
+            "runs": [
+              99,
+              99,
+              99,
+              99,
+              99
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 120,
+            "runs": [
+              120,
+              120,
+              120,
+              120,
+              120
+            ]
+          },
+          "after": {
+            "value": 120,
+            "runs": [
+              120,
+              120,
+              120,
+              120,
+              120
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 568,
+            "runs": [
+              596,
+              568,
+              572,
+              544,
+              552
+            ]
+          },
+          "after": {
+            "value": 504,
+            "runs": [
+              512,
+              504,
+              488,
+              500,
+              652
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "after": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4 computed()",
+      "before": "fix-3-defer-chart",
+      "after": "fix-4-computed",
+      "metrics": [
+        {
+          "key": "click",
+          "label": "Click on \"Tips\" to next picture",
+          "unit": "ms",
+          "before": {
+            "value": 232,
+            "runs": [
+              336,
+              232,
+              232,
+              224,
+              192
+            ]
+          },
+          "after": {
+            "value": 56,
+            "runs": [
+              48,
+              64,
+              56,
+              64,
+              40
+            ]
+          }
+        },
+        {
+          "key": "formatters",
+          "label": "Number formatters made by the click",
+          "unit": "",
+          "before": {
+            "value": 5001
+          },
+          "after": {
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "5 track by id",
+      "before": "fix-4-computed",
+      "after": "fix-5-track-id",
+      "metrics": [
+        {
+          "key": "refresh",
+          "label": "New data arrived to new picture",
+          "unit": "ms",
+          "before": {
+            "value": 977,
+            "runs": [
+              935,
+              844,
+              1055,
+              977,
+              1394
+            ]
+          },
+          "after": {
+            "value": 223,
+            "runs": [
+              282,
+              223,
+              181,
+              306,
+              167
+            ]
+          }
+        },
+        {
+          "key": "rows",
+          "label": "Rows made again",
+          "unit": "",
+          "before": {
+            "value": 5000
+          },
+          "after": {
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6 Virtual scroll",
+      "before": "fix-5-track-id",
+      "after": "fix-6-virtual-scroll",
+      "metrics": [
+        {
+          "key": "open",
+          "label": "Click on \"Products\" to list visible",
+          "unit": "ms",
+          "before": {
+            "value": 1101,
+            "runs": [
+              1076,
+              1085,
+              1113,
+              1101,
+              1146
+            ]
+          },
+          "after": {
+            "value": 400,
+            "runs": [
+              374,
+              397,
+              400,
+              479,
+              436
+            ]
+          }
+        },
+        {
+          "key": "elements",
+          "label": "Elements on the page",
+          "unit": "",
+          "before": {
+            "value": 40064
+          },
+          "after": {
+            "value": 188
+          }
+        }
+      ]
+    },
+    {
+      "id": "7 Search",
+      "before": "fix-6-virtual-scroll",
+      "after": "fix-7-search",
+      "metrics": [
+        {
+          "key": "requests",
+          "label": "Requests while typing \"laptop\" fast",
+          "unit": "",
+          "before": {
+            "value": 6
+          },
+          "after": {
+            "value": 1
+          }
+        },
+        {
+          "key": "shown",
+          "label": "Products shown at the end",
+          "unit": "",
+          "before": {
+            "value": 4085
+          },
+          "after": {
+            "value": 836
+          }
+        },
+        {
+          "key": "expected",
+          "label": "Products that match \"laptop\"",
+          "unit": "",
+          "before": {
+            "value": 836
+          },
+          "after": {
+            "value": 836
+          }
+        },
+        {
+          "key": "slowRequests",
+          "label": "Requests while typing slowly",
+          "unit": "",
+          "before": {
+            "value": 6
+          },
+          "after": {
+            "value": 6
+          }
+        },
+        {
+          "key": "slowCancelled",
+          "label": "Old requests cancelled while typing slowly",
+          "unit": "",
+          "before": {
+            "value": 0
+          },
+          "after": {
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "8 Cache",
+      "before": "fix-7-search",
+      "after": "fix-8-cache",
+      "metrics": [
+        {
+          "key": "again",
+          "label": "Open the same product a second time",
+          "unit": "ms",
+          "before": {
+            "value": 847,
+            "runs": [
+              840,
+              850,
+              865,
+              845,
+              847
+            ]
+          },
+          "after": {
+            "value": 426,
+            "runs": [
+              426,
+              423,
+              434,
+              436,
+              420
+            ]
+          }
+        },
+        {
+          "key": "details",
+          "label": "Supplier and category requests for 5 visits",
+          "unit": "",
+          "before": {
+            "value": 10
+          },
+          "after": {
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "Trap: @defer too early",
+      "before": "fix-1-lazy-routes",
+      "after": "trap-defer-too-early",
+      "build": {
+        "before": {
+          "raw": "583.31 kB",
+          "transfer": "158.86 kB"
+        },
+        "after": {
+          "raw": "363.62 kB",
+          "transfer": "95.66 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 184,
+            "runs": [
+              184,
+              184,
+              184,
+              184,
+              184
+            ]
+          },
+          "after": {
+            "value": 187,
+            "runs": [
+              187,
+              187,
+              187,
+              187,
+              187
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          },
+          "after": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 680,
+            "runs": [
+              868,
+              872,
+              680,
+              644,
+              660
+            ]
+          },
+          "after": {
+            "value": 904,
+            "runs": [
+              880,
+              892,
+              936,
+              904,
+              904
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.23,
+              0.253,
+              0.23,
+              0.253,
+              0.253
+            ]
+          },
+          "after": {
+            "value": 0.23,
+            "runs": [
+              0.253,
+              0.253,
+              0.23,
+              0.23,
+              0.23
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "All fixes together",
+      "before": "slow",
+      "after": "fix-8-cache",
+      "build": {
+        "before": {
+          "raw": "588.81 kB",
+          "transfer": "161.33 kB"
+        },
+        "after": {
+          "raw": "336.08 kB",
+          "transfer": "91.43 kB"
+        }
+      },
+      "metrics": [
+        {
+          "key": "js",
+          "label": "JavaScript before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 187,
+            "runs": [
+              187,
+              187,
+              187,
+              187,
+              187
+            ]
+          },
+          "after": {
+            "value": 104,
+            "runs": [
+              104,
+              104,
+              104,
+              104,
+              104
+            ]
+          }
+        },
+        {
+          "key": "images",
+          "label": "Images before scrolling",
+          "unit": "kB",
+          "before": {
+            "value": 2658,
+            "runs": [
+              2658,
+              2658,
+              2658,
+              2658,
+              2658
+            ]
+          },
+          "after": {
+            "value": 120,
+            "runs": [
+              120,
+              120,
+              120,
+              120,
+              120
+            ]
+          }
+        },
+        {
+          "key": "lcp",
+          "label": "Main content visible (LCP)",
+          "unit": "ms",
+          "before": {
+            "value": 696,
+            "runs": [
+              676,
+              696,
+              792,
+              696,
+              736
+            ]
+          },
+          "after": {
+            "value": 440,
+            "runs": [
+              480,
+              420,
+              436,
+              440,
+              500
+            ]
+          }
+        },
+        {
+          "key": "cls",
+          "label": "Page movement (CLS)",
+          "unit": "",
+          "before": {
+            "value": 0.253,
+            "runs": [
+              0.23,
+              0.253,
+              0.253,
+              0.253,
+              0.253
+            ]
+          },
+          "after": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "click",
+          "label": "Click on \"Tips\" to next picture",
+          "unit": "ms",
+          "before": {
+            "value": 200,
+            "runs": [
+              224,
+              176,
+              208,
+              200,
+              200
+            ]
+          },
+          "after": {
+            "value": 32,
+            "runs": [
+              16,
+              24,
+              32,
+              32,
+              32
+            ]
+          }
+        },
+        {
+          "key": "formatters",
+          "label": "Number formatters made by the click",
+          "unit": "",
+          "before": {
+            "value": 5001
+          },
+          "after": {
+            "value": 0
+          }
+        },
+        {
+          "key": "refresh",
+          "label": "New data arrived to new picture",
+          "unit": "ms",
+          "before": {
+            "value": 840,
+            "runs": [
+              901,
+              819,
+              871,
+              840,
+              825
+            ]
+          },
+          "after": {
+            "value": 196,
+            "runs": [
+              162,
+              155,
+              226,
+              196,
+              295
+            ]
+          }
+        },
+        {
+          "key": "rows",
+          "label": "Rows made again",
+          "unit": "",
+          "before": {
+            "value": 5000
+          },
+          "after": {
+            "value": 0
+          }
+        },
+        {
+          "key": "open",
+          "label": "Click on \"Products\" to list visible",
+          "unit": "ms",
+          "before": {
+            "value": 1106,
+            "runs": [
+              1063,
+              1106,
+              1488,
+              1089,
+              1406
+            ]
+          },
+          "after": {
+            "value": 478,
+            "runs": [
+              436,
+              501,
+              478,
+              556,
+              410
+            ]
+          }
+        },
+        {
+          "key": "elements",
+          "label": "Elements on the page",
+          "unit": "",
+          "before": {
+            "value": 40064
+          },
+          "after": {
+            "value": 188
+          }
+        },
+        {
+          "key": "requests",
+          "label": "Requests while typing \"laptop\" fast",
+          "unit": "",
+          "before": {
+            "value": 6
+          },
+          "after": {
+            "value": 1
+          }
+        },
+        {
+          "key": "shown",
+          "label": "Products shown at the end",
+          "unit": "",
+          "before": {
+            "value": 836
+          },
+          "after": {
+            "value": 836
+          }
+        },
+        {
+          "key": "expected",
+          "label": "Products that match \"laptop\"",
+          "unit": "",
+          "before": {
+            "value": 836
+          },
+          "after": {
+            "value": 836
+          }
+        },
+        {
+          "key": "slowRequests",
+          "label": "Requests while typing slowly",
+          "unit": "",
+          "before": {
+            "value": 6
+          },
+          "after": {
+            "value": 6
+          }
+        },
+        {
+          "key": "slowCancelled",
+          "label": "Old requests cancelled while typing slowly",
+          "unit": "",
+          "before": {
+            "value": 0
+          },
+          "after": {
+            "value": 5
+          }
+        },
+        {
+          "key": "again",
+          "label": "Open the same product a second time",
+          "unit": "ms",
+          "before": {
+            "value": 881,
+            "runs": [
+              878,
+              864,
+              881,
+              927,
+              898
+            ]
+          },
+          "after": {
+            "value": 434,
+            "runs": [
+              421,
+              434,
+              422,
+              441,
+              437
+            ]
+          }
+        },
+        {
+          "key": "details",
+          "label": "Supplier and category requests for 5 visits",
+          "unit": "",
+          "before": {
+            "value": 10
+          },
+          "after": {
+            "value": 4
+          }
+        }
+      ]
+    }
+  ]
+}

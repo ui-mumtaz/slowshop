@@ -1,6 +1,7 @@
 // Measures the built versions like a user, with the installed Chrome:
 //   node measure/measure.mjs                 all comparisons, 5 runs, writes results/
 //   node measure/measure.mjs --runs=1 --only=4   quick look at one fix, writes nothing
+//   node measure/measure.mjs --test=search       one test again, puts the new numbers into results/
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
@@ -11,7 +12,10 @@ const ROOT = join(import.meta.dirname, '..');
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const RUNS = Number(args.runs ?? 5);
-const wanted = COMPARISONS.filter((c) => !args.only || c.id.startsWith(args.only));
+const wanted = COMPARISONS.map((c) => ({
+  ...c,
+  tests: c.tests.filter((t) => !args.test || t === args.test),
+})).filter((c) => c.tests.length && (!args.only || c.id.startsWith(args.only)));
 
 // The network of an office or home connection, the same as Lighthouse "desktop".
 // The processor is not slowed down: with 5,000 rows, Chrome's slow mode closed the tab.
@@ -335,6 +339,10 @@ function typeLaptop(tag, pause) {
     await wait(500);
     await quiet(1200);
     const sent = [...requests.values()].filter((r) => r.url.includes('/api/products'));
+    // A slow app still draws after the last answer. Wait until every answer was shown.
+    const answers = sent.filter((r) => !r.cancelled).length;
+    await js(`__shown(() => __updates() >= ${1 + answers})`);
+    await settle();
     return {
       requests: sent.length,
       cancelled: sent.filter((r) => r.cancelled).length,
@@ -412,7 +420,17 @@ try {
     });
   }
   const { product } = await send('Browser.getVersion');
-  if (!args.only && RUNS >= 5) {
+  if (args.test && !args.only) {
+    const file = join(ROOT, 'results/results.json');
+    const all = JSON.parse(readFileSync(file, 'utf8'));
+    for (const r of results)
+      for (const m of r.metrics) {
+        const old = all.results.find((x) => x.id === r.id).metrics;
+        old[old.findIndex((x) => x.key === m.key)] = m;
+      }
+    writeFileSync(file, JSON.stringify(all, null, 2) + '\n');
+    execFileSync(process.execPath, [join(ROOT, 'measure/table.mjs')], { stdio: 'inherit' });
+  } else if (!args.only && RUNS >= 5) {
     const info = {
       date: new Date().toISOString().slice(0, 10),
       chrome: product,

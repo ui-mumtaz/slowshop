@@ -16,5 +16,6 @@ export const routes: Routes = [
   { path: 'audit', loadComponent: () => import('./pages/audit').then((m) => m.Audit) },
   { path: 'settings', loadComponent: () => import('./pages/settings').then((m) => m.Settings) },
   { path: 'ui-kit', loadComponent: () => import('./pages/ui-kit').then((m) => m.UiKit) },
+  { path: 'guide', loadComponent: () => import('./pages/guide/guide').then((m) => m.Guide) },
   { path: 'lab', loadComponent: () => import('./pages/lab').then((m) => m.Lab) },
 ];

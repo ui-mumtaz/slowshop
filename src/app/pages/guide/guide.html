@@ -1,0 +1,104 @@
+<header class="head"><h1>Interview guide</h1></header>
+<ui-tabs [tabs]="tabs" [(active)]="tab" />
+
+<div class="stack">
+  @switch (tab()) {
+    @case ('answer') {
+      <ui-card title="Five steps to remember">
+        <ol class="steps">
+          @for (step of framework; track step.letter) {
+            <li>
+              <b>{{ step.letter }}</b> <strong>{{ step.name }}</strong> {{ step.text }}
+            </li>
+          }
+        </ol>
+      </ui-card>
+      <ui-card title="How do you optimize an Angular app?">
+        @for (part of answer; track part) {
+          <p>{{ part }}</p>
+        }
+      </ui-card>
+    }
+    @case ('fixes') {
+      <p class="muted note">
+        Measured on {{ info.date }} with production builds in {{ info.chrome }}. Middle value of
+        {{ info.runs }} runs on one computer. Your numbers will be different.
+      </p>
+      @for (fix of fixes; track fix.id) {
+        <ui-card [title]="fix.id + '. ' + fix.title">
+          <ui-badge actions>{{ fix.step }}</ui-badge>
+          <p>{{ fix.problem }}</p>
+          <p><strong>How to find it:</strong> {{ fix.find }}</p>
+          <div class="codes">
+            <figure class="slow">
+              <figcaption>Slow</figcaption>
+              <pre>{{ fix.slow }}</pre>
+            </figure>
+            <figure class="fast">
+              <figcaption>Fast</figcaption>
+              <pre>{{ fix.fast }}</pre>
+            </figure>
+          </div>
+          @if (fix.shown.length) {
+            <table>
+              <thead>
+                <tr>
+                  <th>Measured</th>
+                  <th>Before</th>
+                  <th>After</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (number of fix.shown; track number.label) {
+                  <tr>
+                    <td>
+                      {{ number.label }}
+                      @if (!number.clear) {
+                        <span class="muted">(the runs overlap, so no clear change)</span>
+                      }
+                    </td>
+                    <td>{{ number.before }}</td>
+                    <td>
+                      <strong>{{ number.after }}</strong>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+          <p><strong>Limit:</strong> {{ fix.limit }}</p>
+          <p class="say"><strong>Say this in the interview:</strong> {{ fix.say }}</p>
+        </ui-card>
+      }
+    }
+    @case ('mistakes') {
+      @for (mistake of mistakes; track mistake[0]) {
+        <ui-card>
+          <p><ui-badge tone="bad">Many people say</ui-badge> {{ mistake[0] }}</p>
+          <p><ui-badge tone="good">Better</ui-badge> {{ mistake[1] }}</p>
+        </ui-card>
+      }
+    }
+    @case ('questions') {
+      @for (question of questions; track question[0]) {
+        <ui-card [title]="question[0]">
+          <p>{{ question[1] }}</p>
+        </ui-card>
+      }
+    }
+    @case ('levels') {
+      @for (level of levels; track level.years) {
+        <ui-card [title]="level.years">
+          <p>
+            <strong>{{ level.goal }}</strong>
+          </p>
+          <ul>
+            @for (point of level.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </ui-card>
+      }
+    }
+  }
+</div>
