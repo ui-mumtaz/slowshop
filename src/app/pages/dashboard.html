@@ -27,7 +27,11 @@
 </section>
 
 <h2>Sales this year</h2>
-<app-sales-chart />
+@defer (on viewport) {
+  <app-sales-chart />
+} @placeholder {
+  <div class="chart-space">The chart loads when you scroll here.</div>
+}
 
 <ui-card title="Latest orders">
   <a actions routerLink="/orders">All orders</a>

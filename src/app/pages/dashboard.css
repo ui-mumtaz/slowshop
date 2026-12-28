@@ -77,3 +77,12 @@
 app-sales-chart {
   margin-bottom: 28px;
 }
+.chart-space {
+  height: 380px;
+  margin-bottom: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e9edf5;
+  color: var(--soft);
+}
