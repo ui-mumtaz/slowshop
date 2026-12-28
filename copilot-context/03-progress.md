@@ -1,7 +1,7 @@
 # Progress
 
 - [x] Slow version: ten pages, UI library, fake API
-- [ ] Fix 1: lazy routes
+- [x] Fix 1: lazy routes
 - [ ] Fix 2: defer the chart
 - [ ] Fix 3: images
 - [ ] Fix 4: `computed()`

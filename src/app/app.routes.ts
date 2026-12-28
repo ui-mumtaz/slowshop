@@ -1,26 +1,20 @@
 import { Routes } from '@angular/router';
-import { Audit } from './pages/audit';
-import { Customers } from './pages/customers';
 import { Dashboard } from './pages/dashboard';
-import { Lab } from './pages/lab';
-import { Orders } from './pages/orders';
-import { ProductDetail } from './pages/product-detail';
-import { Products } from './pages/products';
-import { Reports } from './pages/reports';
-import { Settings } from './pages/settings';
-import { UiKit } from './pages/ui-kit';
-import { Users } from './pages/users';
 
 export const routes: Routes = [
+  // The first page stays in the first bundle. A lazy first page needs one more trip to the server.
   { path: '', component: Dashboard },
-  { path: 'products', component: Products },
-  { path: 'products/:id', component: ProductDetail },
-  { path: 'orders', component: Orders },
-  { path: 'customers', component: Customers },
-  { path: 'reports', component: Reports },
-  { path: 'users', component: Users },
-  { path: 'audit', component: Audit },
-  { path: 'settings', component: Settings },
-  { path: 'ui-kit', component: UiKit },
-  { path: 'lab', component: Lab },
+  { path: 'products', loadComponent: () => import('./pages/products').then((m) => m.Products) },
+  {
+    path: 'products/:id',
+    loadComponent: () => import('./pages/product-detail').then((m) => m.ProductDetail),
+  },
+  { path: 'orders', loadComponent: () => import('./pages/orders').then((m) => m.Orders) },
+  { path: 'customers', loadComponent: () => import('./pages/customers').then((m) => m.Customers) },
+  { path: 'reports', loadComponent: () => import('./pages/reports').then((m) => m.Reports) },
+  { path: 'users', loadComponent: () => import('./pages/users').then((m) => m.Users) },
+  { path: 'audit', loadComponent: () => import('./pages/audit').then((m) => m.Audit) },
+  { path: 'settings', loadComponent: () => import('./pages/settings').then((m) => m.Settings) },
+  { path: 'ui-kit', loadComponent: () => import('./pages/ui-kit').then((m) => m.UiKit) },
+  { path: 'lab', loadComponent: () => import('./pages/lab').then((m) => m.Lab) },
 ];
