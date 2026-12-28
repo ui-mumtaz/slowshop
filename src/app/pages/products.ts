@@ -5,8 +5,19 @@ import {
 } from '@angular/cdk/scrolling';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { Badge } from 'shop-ui';
+import {
+  catchError,
+  debounceTime,
+  distinctUntilChanged,
+  EMPTY,
+  merge,
+  startWith,
+  Subject,
+  switchMap,
+} from 'rxjs';
+import { Badge, Notifier } from 'shop-ui';
 import { Product } from '../core/models';
 import { ShopApi } from '../core/shop-api';
 
@@ -25,6 +36,9 @@ import { ShopApi } from '../core/shop-api';
 })
 export class Products {
   private readonly api = inject(ShopApi);
+  private readonly notifier = inject(Notifier);
+  private readonly typed = new Subject<string>();
+  private readonly refresh = new Subject<void>();
 
   protected readonly products = signal<Product[]>([]);
   protected readonly search = signal('');
@@ -34,16 +48,34 @@ export class Products {
   protected readonly byId = (_: number, product: Product) => product.id;
 
   constructor() {
-    this.load();
+    const typed = this.typed.pipe(debounceTime(300), distinctUntilChanged());
+    merge(typed, this.refresh)
+      .pipe(
+        startWith(''),
+        // A new request cancels the old one, so an old answer can never come last.
+        switchMap(() => this.request()),
+        takeUntilDestroyed(),
+      )
+      .subscribe((products) => this.show(products));
   }
 
   protected onSearch(text: string) {
     this.search.set(text);
-    this.load();
+    this.typed.next(text);
   }
 
   protected load() {
-    this.api.products(this.search()).subscribe((products) => this.show(products));
+    this.refresh.next();
+  }
+
+  private request() {
+    // The error stays in here. Outside, one failed request would end the search for ever.
+    return this.api.products(this.search()).pipe(
+      catchError(() => {
+        this.notifier.show('The products did not load. Please try again.');
+        return EMPTY;
+      }),
+    );
   }
 
   private show(products: Product[]) {
