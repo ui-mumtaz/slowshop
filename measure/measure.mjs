@@ -13,14 +13,14 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/
 const RUNS = Number(args.runs ?? 5);
 const wanted = COMPARISONS.filter((c) => !args.only || c.id.startsWith(args.only));
 
-// The network of an office or home connection (Lighthouse "desktop"), and a processor 4 times slower.
+// The network of an office or home connection, the same as Lighthouse "desktop".
+// The processor is not slowed down: with 5,000 rows, Chrome's slow mode closed the tab.
 const NETWORK = {
   offline: false,
   latency: 40,
   downloadThroughput: 10_240_000 / 8,
   uploadThroughput: 10_240_000 / 8,
 };
-const CPU = 4;
 const SCREEN = { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false };
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -76,8 +76,18 @@ socket.onmessage = ({ data }) => {
 };
 const send = (method, params = {}, sessionId) =>
   new Promise((ok, no) => {
-    waiting.set(++nextId, { ok, no });
-    socket.send(JSON.stringify({ id: nextId, method, params, sessionId }));
+    const id = ++nextId;
+    // Nothing here takes longer than 60 seconds. Without this, one lost answer would stop the script for ever.
+    const timer = setTimeout(
+      () => no(new Error(`No answer: ${method} ${JSON.stringify(params).slice(0, 200)}`)),
+      60_000,
+    );
+    const end = (then) => (value) => {
+      clearTimeout(timer);
+      then(value);
+    };
+    waiting.set(id, { ok: end(ok), no: end(no) });
+    socket.send(JSON.stringify({ id, method, params, sessionId }));
   });
 
 // Runs in the page before the app starts.
@@ -166,7 +176,6 @@ async function inNewPage(tag, { slowNetwork = false, count = false }, test) {
     await cdp('Page.enable');
     await cdp('Network.enable');
     await cdp('Emulation.setDeviceMetricsOverride', SCREEN);
-    await cdp('Emulation.setCPUThrottlingRate', { rate: CPU });
     if (slowNetwork) await cdp('Network.emulateNetworkConditions', NETWORK);
     await cdp('Page.addScriptToEvaluateOnNewDocument', {
       source: IN_PAGE + (count ? COUNT_FORMATTERS : ''),
@@ -287,35 +296,17 @@ const TESTS = {
   },
   search: {
     labels: {
-      requests: ['Requests while typing "laptop"', ''],
-      cancelled: ['Requests cancelled', ''],
+      requests: ['Requests while typing "laptop" fast', ''],
       shown: ['Products shown at the end', ''],
       expected: ['Products that match "laptop"', ''],
+      slowRequests: ['Requests while typing slowly', ''],
+      slowCancelled: ['Old requests cancelled while typing slowly', ''],
     },
-    count: (tag) =>
-      inNewPage(tag, {}, async ({ cdp, js, click, open, quiet, requests, url }) => {
-        const expected = (await fetch(`${url}/api/products?search=laptop`).then((r) => r.json()))
-          .length;
-        await open('/products');
-        await js(productsReady(1));
-        await settle();
-        requests.clear();
-        await click('header input');
-        for (const text of 'laptop') {
-          await cdp('Input.dispatchKeyEvent', { type: 'keyDown', text, key: text });
-          await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: text });
-          await wait(120);
-        }
-        await wait(500);
-        await quiet(1200);
-        const sent = [...requests.values()].filter((r) => r.url.includes('/api/products'));
-        return {
-          requests: sent.length,
-          cancelled: sent.filter((r) => r.cancelled).length,
-          shown: parseInt(await js(`document.querySelector('[data-updates]').textContent`), 10),
-          expected,
-        };
-      }),
+    count: async (tag) => {
+      const fast = await typeLaptop(tag, 120);
+      const slow = await typeLaptop(tag, 400);
+      return { ...fast, slowRequests: slow.requests, slowCancelled: slow.cancelled };
+    },
   },
   tour: {
     labels: {
@@ -326,6 +317,32 @@ const TESTS = {
     count: (tag) => tour(tag, (t) => ({ details: t.details })),
   },
 };
+
+function typeLaptop(tag, pause) {
+  return inNewPage(tag, {}, async ({ cdp, js, click, open, quiet, requests, url }) => {
+    const expected = (await fetch(`${url}/api/products?search=laptop`).then((r) => r.json()))
+      .length;
+    await open('/products');
+    await js(productsReady(1));
+    await settle();
+    requests.clear();
+    await click('header input');
+    for (const text of 'laptop') {
+      await cdp('Input.dispatchKeyEvent', { type: 'keyDown', text, key: text });
+      await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: text });
+      await wait(pause);
+    }
+    await wait(500);
+    await quiet(1200);
+    const sent = [...requests.values()].filter((r) => r.url.includes('/api/products'));
+    return {
+      requests: sent.length,
+      cancelled: sent.filter((r) => r.cancelled).length,
+      shown: parseInt(await js(`document.querySelector('[data-updates]').textContent`), 10),
+      expected,
+    };
+  });
+}
 
 // Opens the products 1, 2, 1, 3, 1 from the list. The third visit is the second time for product 1.
 function tour(tag, pick) {
@@ -354,7 +371,7 @@ function tour(tag, pick) {
 // ---- run
 const buildSize = (tag) => {
   const m = readFileSync(join(ROOT, 'versions', tag, 'build.txt'), 'utf8').match(
-    /Initial total \|\s*([\d.]+ \wB) \|\s*([\d.]+ \wB)/,
+    /Initial total\s*\|\s*([\d.]+ \wB) \|\s*([\d.]+ \wB)/,
   );
   return { raw: m[1], transfer: m[2] };
 };
@@ -403,7 +420,7 @@ try {
       processor: cpus()[0].model,
       runs: RUNS,
       network: '10 Mbit/s, 40 ms delay (only for the loading test)',
-      cpu: `${CPU} times slower`,
+      cpu: 'normal speed of this computer',
       screen: '1280 x 800',
     };
     mkdirSync(join(ROOT, 'results'), { recursive: true });
