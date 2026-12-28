@@ -1,0 +1,72 @@
+:host {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 20px 14px;
+  overflow-y: auto;
+  background: #14213d;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+nav a {
+  padding: 8px 14px;
+  border-radius: 9px;
+  color: #c9d3ea;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover {
+  background: #22335c;
+}
+nav a.active {
+  background: #0e7490;
+  color: #fff;
+}
+nav h2 {
+  margin: 16px 14px 4px;
+  color: #8d9cc0;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav .logo {
+  color: #fff;
+  font-size: 24px;
+}
+nav .logo:hover {
+  background: none;
+}
+.logo b {
+  color: #22d3ee;
+}
+.logo small {
+  color: #8d9cc0;
+  font-size: 15px;
+}
+main {
+  padding: 26px 30px;
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  nav {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  nav h2 {
+    display: none;
+  }
+  main {
+    padding: 18px;
+  }
+}

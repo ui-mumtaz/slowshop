@@ -1,0 +1,52 @@
+@let summary = stockSummary();
+
+<header class="head">
+  <h1>Products</h1>
+  <input
+    type="search"
+    placeholder="Search products"
+    aria-label="Search products"
+    [value]="search()"
+    (input)="onSearch($any($event.target).value)"
+  />
+  <button class="button" (click)="load()">Refresh</button>
+  <div class="tips">
+    <button class="button" [attr.aria-expanded]="tipsOpen()" (click)="tipsOpen.set(!tipsOpen())">
+      Tips
+    </button>
+    @if (tipsOpen()) {
+      <p class="card">Open a product to see its supplier and return time.</p>
+    }
+  </div>
+</header>
+
+<section class="summary card">
+  <div>
+    <span class="muted">Stock value</span><strong>{{ summary.total }}</strong>
+  </div>
+  <div>
+    <span class="muted">Low stock</span><strong>{{ summary.low }}</strong>
+  </div>
+  <div>
+    <span class="muted">Highest stock value</span><strong>{{ summary.top }}</strong>
+  </div>
+</section>
+
+<p class="muted" role="status" [attr.data-updates]="updates()">{{ products().length }} products</p>
+
+<div class="row titles">
+  <span>No.</span><span>Product</span><span>Category</span><span>Price</span><span>Stock</span
+  ><span>Rating</span>
+</div>
+@for (product of products(); track product) {
+  <div class="row">
+    <span class="muted">{{ product.id }}</span>
+    <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+    <span
+      ><ui-badge>{{ product.category }}</ui-badge></span
+    >
+    <span>{{ product.price | currency }}</span>
+    <span [class.low]="product.stock < 10">{{ product.stock }}</span>
+    <span>{{ product.rating }} / 5</span>
+  </div>
+}

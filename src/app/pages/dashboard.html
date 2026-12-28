@@ -1,0 +1,35 @@
+<section class="hero">
+  <img src="img/hero.jpg" alt="Products of the winter collection" />
+  <div>
+    <h1>Winter collection</h1>
+    <p>48 new products for home and office.</p>
+    <a class="button primary" routerLink="/products">See all products</a>
+  </div>
+</section>
+
+<section class="numbers">
+  @for (number of numbers; track number.label) {
+    <ui-stat [label]="number.label" [value]="number.value" [change]="number.change" />
+  }
+</section>
+
+<h2>Best sellers</h2>
+<section class="best">
+  @for (product of bestSellers(); track product.id) {
+    <article class="card">
+      <img [src]="'img/' + product.image + '.jpg'" [alt]="product.name" />
+      <h3>{{ product.name }}</h3>
+      <p>
+        {{ product.price | currency }} <span class="muted">{{ product.sold | number }} sold</span>
+      </p>
+    </article>
+  }
+</section>
+
+<h2>Sales this year</h2>
+<app-sales-chart />
+
+<ui-card title="Latest orders">
+  <a actions routerLink="/orders">All orders</a>
+  <ui-data-table [rows]="latestOrders()" [columns]="orderColumns" />
+</ui-card>

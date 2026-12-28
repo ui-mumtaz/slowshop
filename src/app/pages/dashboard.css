@@ -1,0 +1,79 @@
+.hero {
+  position: relative;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #dbe5f0;
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero div {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 40px;
+}
+.hero h1 {
+  font-size: 38px;
+}
+.hero p {
+  margin: 8px 0 18px;
+  font-size: 18px;
+}
+.hero .button {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.best {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.best .card {
+  padding: 0;
+  overflow: hidden;
+}
+.best img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.best h3 {
+  margin: 14px 16px 2px;
+  font-size: 17px;
+}
+.best p {
+  margin: 0 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.best .muted {
+  font-weight: 400;
+}
+@media (max-width: 720px) {
+  .numbers,
+  .best {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero h1 {
+    font-size: 24px;
+  }
+}
+app-sales-chart {
+  margin-bottom: 28px;
+}
