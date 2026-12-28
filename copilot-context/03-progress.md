@@ -6,7 +6,7 @@
 - [x] Fix 3: images
 - [x] Fix 4: `computed()`
 - [x] Fix 5: `track` by id
-- [ ] Fix 6: virtual scroll
+- [x] Fix 6: virtual scroll
 - [ ] Fix 7: search
 - [ ] Fix 8: cache
 - [ ] Budget

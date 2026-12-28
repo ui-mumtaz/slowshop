@@ -38,8 +38,8 @@
   <span>No.</span><span>Product</span><span>Category</span><span>Price</span><span>Stock</span
   ><span>Rating</span>
 </div>
-@for (product of products(); track product.id) {
-  <div class="row">
+<cdk-virtual-scroll-viewport itemSize="48">
+  <div class="row" *cdkVirtualFor="let product of products(); trackBy: byId">
     <span class="muted">{{ product.id }}</span>
     <a [routerLink]="['/products', product.id]">{{ product.name }}</a>
     <span
@@ -49,4 +49,4 @@
     <span [class.low]="product.stock < 10">{{ product.stock }}</span>
     <span>{{ product.rating }} / 5</span>
   </div>
-}
+</cdk-virtual-scroll-viewport>

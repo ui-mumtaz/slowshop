@@ -1,3 +1,8 @@
+import {
+  CdkFixedSizeVirtualScroll,
+  CdkVirtualForOf,
+  CdkVirtualScrollViewport,
+} from '@angular/cdk/scrolling';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -7,7 +12,14 @@ import { ShopApi } from '../core/shop-api';
 
 @Component({
   selector: 'app-products',
-  imports: [Badge, CurrencyPipe, RouterLink],
+  imports: [
+    Badge,
+    CdkFixedSizeVirtualScroll,
+    CdkVirtualForOf,
+    CdkVirtualScrollViewport,
+    CurrencyPipe,
+    RouterLink,
+  ],
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
@@ -18,6 +30,8 @@ export class Products {
   protected readonly search = signal('');
   protected readonly updates = signal(0);
   protected readonly tipsOpen = signal(false);
+
+  protected readonly byId = (_: number, product: Product) => product.id;
 
   constructor() {
     this.load();

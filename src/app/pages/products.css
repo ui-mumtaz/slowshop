@@ -42,3 +42,8 @@ input {
   color: var(--warn);
   font-weight: 700;
 }
+/* The list has its own scroll area. Only the rows inside it are on the page. */
+cdk-virtual-scroll-viewport {
+  height: max(320px, calc(100vh - 310px));
+  scrollbar-gutter: stable;
+}
