@@ -8,5 +8,5 @@
 - [x] Fix 5: `track` by id
 - [x] Fix 6: virtual scroll
 - [x] Fix 7: search
-- [ ] Fix 8: cache
+- [x] Fix 8: cache
 - [ ] Budget

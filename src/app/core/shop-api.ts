@@ -11,10 +11,12 @@ import {
   Supplier,
   User,
 } from './models';
+import { ReferenceCache } from './reference-cache';
 
 @Injectable({ providedIn: 'root' })
 export class ShopApi {
   private readonly http = inject(HttpClient);
+  private readonly cache = inject(ReferenceCache);
 
   products(search = '') {
     return this.http.get<Product[]>('/api/products', { params: { search } });
@@ -25,11 +27,11 @@ export class ShopApi {
   }
 
   supplier(id: number) {
-    return this.http.get<Supplier>(`/api/suppliers/${id}`);
+    return this.cache.get<Supplier>(`/api/suppliers/${id}`);
   }
 
   category(id: number) {
-    return this.http.get<Category>(`/api/categories/${id}`);
+    return this.cache.get<Category>(`/api/categories/${id}`);
   }
 
   bestSellers() {

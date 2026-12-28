@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { ReferenceCache } from '../core/reference-cache';
 import { Card, Field, Form, Notifier } from 'shop-ui';
 
 @Component({
@@ -11,11 +12,16 @@ import { Card, Field, Form, Notifier } from 'shop-ui';
       <ui-card title="Messages"
         ><ui-form [fields]="messages" (saved)="save('Message settings')"
       /></ui-card>
+      <ui-card title="Saved data">
+        <p>Suppliers and categories stay in memory for five minutes.</p>
+        <button class="button" (click)="clearCache()">Load them again</button>
+      </ui-card>
     </div>
   `,
 })
 export class Settings {
   private readonly notifier = inject(Notifier);
+  private readonly cache = inject(ReferenceCache);
 
   protected readonly shop: Field[] = [
     { key: 'name', label: 'Shop name', type: 'text', value: 'SlowShop', required: true },
@@ -39,6 +45,11 @@ export class Settings {
     { key: 'newOrder', label: 'Send an email for each new order', type: 'checkbox', value: true },
     { key: 'lowStock', label: 'Send an email when stock is low', type: 'checkbox', value: false },
   ];
+
+  protected clearCache() {
+    this.cache.clear();
+    this.notifier.show('Suppliers and categories load again at the next visit.');
+  }
 
   protected save(what: string) {
     this.notifier.show(`${what} saved in this demo.`);
