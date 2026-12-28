@@ -5,7 +5,7 @@
 - [x] Fix 2: defer the chart
 - [x] Fix 3: images
 - [x] Fix 4: `computed()`
-- [ ] Fix 5: `track` by id
+- [x] Fix 5: `track` by id
 - [ ] Fix 6: virtual scroll
 - [ ] Fix 7: search
 - [ ] Fix 8: cache
