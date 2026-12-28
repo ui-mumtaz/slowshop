@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Badge } from 'shop-ui';
 import { Product } from '../core/models';
@@ -37,7 +37,8 @@ export class Products {
     this.updates.update((n) => n + 1);
   }
 
-  protected stockSummary() {
+  /** Runs again only when the products change. */
+  protected readonly stockSummary = computed(() => {
     const money = (value: number) =>
       new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
@@ -54,5 +55,5 @@ export class Products {
       low: rows.filter((row) => row.stock < 10).length,
       top: top ? `${top.name} (${top.label})` : '',
     };
-  }
+  });
 }
