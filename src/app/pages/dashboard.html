@@ -1,5 +1,13 @@
 <section class="hero">
-  <img src="img/hero-1600.jpg" alt="Products of the winter collection" />
+  <img
+    ngSrc="hero"
+    ngSrcset="640w, 1600w"
+    sizes="(max-width: 720px) 100vw, 80vw"
+    width="1600"
+    height="560"
+    priority
+    alt="Products of the winter collection"
+  />
   <div>
     <h1>Winter collection</h1>
     <p>48 new products for home and office.</p>
@@ -17,12 +25,23 @@
 <section class="best">
   @for (product of bestSellers(); track product.id) {
     <article class="card">
-      <img [src]="'img/' + product.image + '-640.jpg'" [alt]="product.name" />
+      <img
+        [ngSrc]="product.image"
+        ngSrcset="320w, 640w"
+        sizes="(max-width: 720px) 45vw, 27vw"
+        width="640"
+        height="440"
+        [alt]="product.name"
+      />
       <h3>{{ product.name }}</h3>
       <p>
         {{ product.price | currency }} <span class="muted">{{ product.sold | number }} sold</span>
       </p>
     </article>
+  } @empty {
+    @for (space of [1, 2, 3, 4, 5, 6]; track space) {
+      <article class="card empty"></article>
+    }
   }
 </section>
 

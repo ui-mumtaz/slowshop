@@ -1,4 +1,4 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe, DecimalPipe, NgOptimizedImage } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -9,7 +9,16 @@ import { SalesChart } from './sales-chart';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [Card, CurrencyPipe, DataTable, DecimalPipe, RouterLink, SalesChart, Stat],
+  imports: [
+    Card,
+    CurrencyPipe,
+    DataTable,
+    DecimalPipe,
+    NgOptimizedImage,
+    RouterLink,
+    SalesChart,
+    Stat,
+  ],
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })

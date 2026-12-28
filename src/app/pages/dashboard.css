@@ -77,3 +77,9 @@
 app-sales-chart {
   margin-bottom: 28px;
 }
+/* Keeps the space of a product card until the data is here. */
+.best .empty {
+  aspect-ratio: 640 / 440;
+  box-sizing: content-box;
+  padding-bottom: 81px;
+}
