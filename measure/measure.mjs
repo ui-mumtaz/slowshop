@@ -331,11 +331,14 @@ function typeLaptop(tag, pause) {
     await settle();
     requests.clear();
     await click('header input');
+    // Like a person: the next key comes, even if the page is still busy with the last one.
+    const keys = [];
     for (const text of 'laptop') {
-      await cdp('Input.dispatchKeyEvent', { type: 'keyDown', text, key: text });
-      await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: text });
+      keys.push(cdp('Input.dispatchKeyEvent', { type: 'keyDown', text, key: text }));
+      keys.push(cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: text }));
       await wait(pause);
     }
+    await Promise.all(keys);
     await wait(500);
     await quiet(1200);
     const sent = [...requests.values()].filter((r) => r.url.includes('/api/products'));

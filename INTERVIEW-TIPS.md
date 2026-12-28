@@ -258,7 +258,7 @@ Fast:
 
 ### 7. Search: wait and cancel (Data)
 
-**Problem:** Every key sends a request. The answer for "l" arrives after the answer for "laptop", so the user sees the wrong list. In the slowest version nobody sees this bug: every key blocks the page, so the requests never overtake each other.
+**Problem:** Every key sends a request. The answer for "l" arrives after the answer for "laptop", so the user sees the wrong list.
 
 **How to find it:** Type fast with the Network tab open, and look at the order of the answers.
 

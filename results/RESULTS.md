@@ -145,7 +145,7 @@ Network: 10 Mbit/s, 40 ms delay (only for the loading test). Processor: normal s
 | Click on "Products" to list visible | 1,106 ms | 478 ms | clear | 1063, 1106, 1488, 1089, 1406 / 436, 501, 478, 556, 410 |
 | Elements on the page | 40,064 | 188 | changed | counted once |
 | Requests while typing "laptop" fast | 6 | 1 | changed | counted once |
-| Products shown at the end | 836 | 836 | same | counted once |
+| Products shown at the end | 4,085 | 836 | changed | counted once |
 | Products that match "laptop" | 836 | 836 | same | counted once |
 | Requests while typing slowly | 6 | 6 | same | counted once |
 | Old requests cancelled while typing slowly | 0 | 5 | changed | counted once |
